@@ -4,6 +4,8 @@
 
 - Claude Code, a coding agent, run by `KaramKhaddour` and by `saleemasekrea000` in the repository with the course skill installed.
 - Google Docs, for the Customer's written answers as comments on the follow-up questions; no AI feature of it was used.
+- OpenAI Whisper, used by `Horokk1` to transcribe the video of the combined Weeks 8 and 9 Customer review.
+- ChatGPT / Codex, used by `Horokk1` to edit the meeting transcript and draft the meeting report.
 
 ## How we used them
 
@@ -15,11 +17,16 @@
 - **`saleemasekrea000`'s work:** as in earlier weeks, Claude Code read the assignment and listed which parts were done and which were left, and drafted the record of the `UT-01` instrumentation verification and dry run ([#305](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/305)) and the link-check fix that maps GitHub file links to raw files ([#307](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/307)). He used the list to plan the order of work, checked each part against the repository and issues before acting on it, and checked that the link check passed before merging. The agent was given only the course assignment, the public repository, and the public issues, and no usability material, recording, consent, or private note.
 - **Private submission:** the agent assembled the Moodle PDF from the access details and recording links a member gave it; those details went into the PDF only and were not committed.
 
+- **`Horokk1`'s transcription:** Whisper produced the initial text from the meeting video. ChatGPT / Codex worked from the supplied text, applied the speaker mappings, edited recognition errors and punctuation, and kept continuous timestamps in the [meeting transcript](../week-08/meeting-transcript.md). Speaker labels and timestamps were checked against the supplied source text; unclear speech remained marked `[inaudible]`.
+- **`Horokk1`'s meeting report:** ChatGPT / Codex drafted the [meeting report](../week-08/meeting-report.md) from the transcript and the course requirements, including previous commitments, Customer-run UAT results, decisions, and follow-up actions. The report tied outcomes to transcript timestamps and distinguished Customer verdicts from checks that were not demonstrated. Markdown and local file and anchor links were checked. The shared meeting documents are kept in Week 8 and referenced for Week 9.
+
 ## What worked
 
 - Checking each part of the assignment against the repository, one part at a time, found gaps a skim of the checklist missed, such as the finding issues with no story and the plan fields still provisional.
 - Putting each fix's logic in a small module, such as the generation result's links or the rating hint's dismissal, let the existing Node tests cover user-interface changes without a browser.
 - One shared document with a self-contained question per line got every answer back the same day, and the answers mapped one to one onto decisions.
+
+- **`Horokk1`:** Whisper supplied a text draft, and ChatGPT / Codex helped turn it into a consistently labelled transcript and a report with traceable outcomes. Text checks confirmed the timestamp order and speaker mappings, and the report's local links passed validation.
 
 ## What did not work
 
@@ -27,3 +34,4 @@
 - The agent gave a pull-request link whose base was the previous fix's branch; [#323](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/323) merged the `#309` fix into the `#308` branch instead of `main`, and [#324](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/324) had to land it again.
 - The local `oxlint` install had no native binding, so the lint ran only in CI; and the agent cannot reach the university VM, so it could not deploy the fixes or check them on screen.
 - The agent first drafted `REL-09` as a documentation-only release and rewrote it as `v0.9.0` once the fixes landed.
+- **`Horokk1`:** Speech recognition confused some interface names and left incomplete phrases. Clear errors were corrected from context; uncertain passages retained `[inaudible]` instead of an invented quotation. Codex did not independently verify the wording against the video, so the text checks cannot establish audio accuracy.
