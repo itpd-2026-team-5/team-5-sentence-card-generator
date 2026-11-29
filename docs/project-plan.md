@@ -8,7 +8,7 @@
 - **Sprints:** [SPRINT-03](#sprint-03)
 - **Advances:** [TOS-01](threshold-of-success.md#tos-01), [TOS-02](threshold-of-success.md#tos-02)
 
-The MUP delivers a working learner flow from bringing in a plain-text source through selecting words to generating cards with new sentences and translations. Its exact scope follows the Customer's recorded verdict on the MUP candidate.
+The MUP delivers a working learner flow from bringing in a plain-text source through selecting words to generating cards with new sentences and translations. The Customer accepted `US-01`, `US-02`, and `US-03` as the MUP candidate on 2026-11-29, per [DEC-172](decisions.md#dec-172).
 
 ### MLS-05
 
@@ -133,13 +133,34 @@ UT-01's evidence and QR-11 outcome are recorded and triaged, while the configura
 
 ### SPRINT-09
 
-Provisional: the final repository and evidence are ready for handover and course review, with the seven-minute pitch deck and individual reflection complete.
-The Sprint 9 increment is the `UT-01` fixes in [#308](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/308), [#309](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/309), and [#310](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/310) on production, and at its review the team expects to check that a learner finds the new cards after generation and understands the study ratings, with the moved `QR-01`, `QR-03`, and `QR-06` rows run or declared.
+The Customer runs `UAT-01` to `UAT-03` on production, the quality plan results and the three threshold goals are reviewed with the Customer, and the Customer's handoff expectations are collected for Sprint 10.
+The `UT-01` fixes in [#308](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/308), [#309](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/309), and [#310](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/310) are the planned increment.
 
 - **Due:** 2026-11-29
 - **Sprint Backlog:** [SPRINT-09 GitHub milestone](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/milestone/7)
+- **Planned Velocity:** 0; no story is scheduled in SPRINT-09, whose milestone carries only task issues.
+- **Actual Velocity:** 0: SPRINT-09 was a task sprint. The `UT-01` fixes [#308](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/308), [#309](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/309), and [#310](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/issues/310) landed in `REL-09` after the review, and every unfinished SPRINT-09 issue returns to the unscheduled product backlog, per [Scheduling An Issue](https://github.com/inno-itpd/itpd/blob/main/requirements/issue-tracking-requirements.md#scheduling-an-issue). The retrospective is [reports/week-09/sprint-retrospective.md](../reports/week-09/sprint-retrospective.md).
 
 #### REL-09
+
+- **Released:** [v0.9.0](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/releases/tag/v0.9.0) on 2026-11-29, with the `UT-01` fixes; the Sprint 9 review tested `462657a`, the application code of [v0.8.0](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/releases/tag/v0.8.0).
+- **Checked QRs:** None.
+
+  The [Quality Requirement Testing Plan](#quality-requirement-testing-plan) records each test's result and the tests still unverified.
+
+- **Checked UATs:**
+  - [UAT-01](user-acceptance-tests.md#uat-01), SPRINT-09
+  - [UAT-02](user-acceptance-tests.md#uat-02), SPRINT-09
+  - [UAT-03](user-acceptance-tests.md#uat-03), SPRINT-09
+
+### SPRINT-10
+
+Provisional: `REL-10`, the minimum viable product, is on production with the `UT-01` fixes and the root `handoff.md`, and at the combined Sprint 10 review and handoff the Customer re-runs `UAT-01` to `UAT-03` and gives the handoff verdict.
+
+- **Due:** 2026-12-06
+- **Sprint Backlog:** [SPRINT-10 GitHub milestone](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/milestone/8)
+
+#### REL-10
 
 ## Quality Requirement Testing Plan
 
@@ -148,13 +169,13 @@ The tests themselves are in their requirements' files.
 
 | QR | QRT | Status | Checked | Planned for sprint | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| [QR-03](quality-requirements/qr/QR-03.md) | [QR-03 QRT-01](quality-requirements/qr/QR-03.md#qrt-01) | Not verified | None | [SPRINT-09](#sprint-09) | Moved from SPRINT-08: the 90-card first-generation evaluation in Russian, English, and German was not run, as the team told the Customer at the review ([DEC-169](decisions.md#dec-169)); `TOS-02`, which it serves, is Missed. It also moved from SPRINT-06 and SPRINT-07 for lack of the same evidence. |
-| [QR-01](quality-requirements/qr/QR-01.md) | [QR-01 QRT-01](quality-requirements/qr/QR-01.md#qrt-01) | Not verified | None | [SPRINT-09](#sprint-09) | Moved from SPRINT-08: `backend/tests/test_confidentiality.py` is still absent and the separate-account, real-key isolation check was not run; the review's `UAT-03` run did not check access to an unshared deck ([DEC-168](decisions.md#dec-168)). It also moved from SPRINT-06 and SPRINT-07. |
+| [QR-03](quality-requirements/qr/QR-03.md) | [QR-03 QRT-01](quality-requirements/qr/QR-03.md#qrt-01) | Not verified | None | [SPRINT-10](#sprint-10) | Moved from SPRINT-09: the 90-card first-generation evaluation in Russian, English, and German was not run in Sprint 9 either; `TOS-02`, which it serves, is Missed ([DEC-170](decisions.md#dec-170)). It also moved from SPRINT-06, SPRINT-07, and SPRINT-08 for lack of the same evidence. |
+| [QR-01](quality-requirements/qr/QR-01.md) | [QR-01 QRT-01](quality-requirements/qr/QR-01.md#qrt-01) | Not verified | None | [SPRINT-10](#sprint-10) | Moved from SPRINT-09: `backend/tests/test_confidentiality.py` is still absent and the separate-account, real-key isolation check was not run; the Sprint 9 `UAT-03` run did not check access to an unshared deck ([DEC-168](decisions.md#dec-168)). It also moved from SPRINT-06, SPRINT-07, and SPRINT-08. |
 | [QR-02](quality-requirements/qr/QR-02.md) | [QR-02 QRT-01](quality-requirements/qr/QR-02.md#qrt-01) | Passes | [SPRINT-06](#sprint-06) | [SPRINT-05](#sprint-05) | [2026-11-08 Product checks on main at `3cde59f`](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/actions/runs/42501364765), CI: backend Test 15 s + frontend Type check 1 s + Build 2 s = 18 s, below 3 minutes; both jobs passed |
-| [QR-06](quality-requirements/qr/QR-06.md) | [QR-06 QRT-01](quality-requirements/qr/QR-06.md#qrt-01) | Not verified | None | [SPRINT-09](#sprint-09) | Moved from SPRINT-08: `scripts/check-phone-layout.mjs` is still absent, so the 360- and 390-pixel learner and teacher workflow check has no result; the usability sessions ran on desktop only. It also moved from SPRINT-06 and SPRINT-07. |
+| [QR-06](quality-requirements/qr/QR-06.md) | [QR-06 QRT-01](quality-requirements/qr/QR-06.md#qrt-01) | Not verified | None | [SPRINT-10](#sprint-10) | Moved from SPRINT-09: `scripts/check-phone-layout.mjs` is still absent, so the 360- and 390-pixel learner and teacher workflow check has no result; the Sprint 9 acceptance tests ran on desktop only. It also moved from SPRINT-06, SPRINT-07, and SPRINT-08. |
 | [QR-07](quality-requirements/qr/QR-07.md) | [QR-07 QRT-01](quality-requirements/qr/QR-07.md#qrt-01) | Passes | [SPRINT-05](#sprint-05) | [SPRINT-05](#sprint-05) | [Staging run of `scripts/check-restart.sh` on `b904ab3`](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/blob/main/reports/week-05/README.md#qr-07-qrt-01-on-the-release-commit) |
 | [QR-10](quality-requirements/qr/QR-10.md) | [QR-10 QRT-01](quality-requirements/qr/QR-10.md#qrt-01) | Passes | [SPRINT-06](#sprint-06) | [SPRINT-06](#sprint-06) | [Late Week 6 staging core-task failure check on 2026-11-09](../reports/week-06/qr10-evidence.md): log 0.861 s, numeric SLI-01 P95 24.704 ms after 9.175 s. The 2026-11-08 run did not observe P95 within one minute; this pass occurred after the sprint deadline. |
-| [QR-11](quality-requirements/qr/QR-11.md) | [QR-11 QRT-01](quality-requirements/qr/QR-11.md#qrt-01) | Passes | [SPRINT-08](#sprint-08) | [SPRINT-08](#sprint-08) | [UT-01 results](usability-tests/ut-01/results.md#main-task): 4 of 5 counted participants completed the main task `Unaided` (80%), meeting the bar of 4 of 5, with Russian and German learners and newcomers represented. At the review, with 4 sessions, the Customer recorded 3 of 4 as a failure and said a further participant could reach 80% ([DEC-163](decisions.md#dec-163)); the fifth ran on 2026-11-28 after the review. |
+| [QR-11](quality-requirements/qr/QR-11.md) | [QR-11 QRT-01](quality-requirements/qr/QR-11.md#qrt-01) | Passes | [SPRINT-08](#sprint-08) | [SPRINT-08](#sprint-08) | [UT-01 results](usability-tests/ut-01/results.md#main-task): 4 of 5 counted participants completed the main task `Unaided` (80%), meeting the bar of 4 of 5, with Russian and German learners and newcomers represented. At the review, with 4 sessions, the Customer recorded 3 of 4 as a failure and said a further participant could reach 80% ([DEC-163](decisions.md#dec-163)); the fifth ran on 2026-11-28 after the review. The Customer accepted 4 of 5 as a pass on 2026-11-29 ([DEC-171](decisions.md#dec-171)). |
 
 ## Progress Monitoring
 

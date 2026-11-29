@@ -4,7 +4,7 @@ The team reads this register during every Friday 15:00 weekly review. When evide
 
 | ID | Status | Impact | Likelihood | Risk |
 | -- | ------ | ------ | ---------- | ---- |
-| [RISK-01](#risk-01) | Open | High | High | The Customer has not yet accepted the exact MUP candidate, so the team may build to an unconfirmed scope, which would leave the Week 3 increment without an agreed outcome. |
+| [RISK-01](#risk-01) | Realized | High | High | The Customer has not yet accepted the exact MUP candidate, so the team may build to an unconfirmed scope, which would leave the Week 3 increment without an agreed outcome. |
 | [RISK-02](#risk-02) | Open | High | Medium | The prototype used mocked generation and generation quality and cost remain untested, so the chosen LLM may fail to produce usable sentences within the available budget, which would block the core card-generation flow. |
 | [RISK-03](#risk-03) | Open | High | Medium | The team has one semester and several cross-cutting product flows to build, so integration may take longer than planned, which would leave the MUP incomplete at its deadline. |
 | [RISK-05](#risk-05) | Open | High | Medium | The revised sample must include adult Russian and German learners and flashcard-app newcomers, so recruitment may miss the minimum of three counted participants or omit a required group by the end of SPRINT-08, which would leave `UT-01` without sufficient representative evidence for `QR-11`. |
@@ -21,7 +21,7 @@ The team reads this register during every Friday 15:00 weekly review. When evide
 
 The Customer has not yet accepted the exact MUP candidate, so the team may build to an unconfirmed scope, which would leave the Week 3 increment without an agreed outcome.
 
-- **Status:** Open
+- **Status:** Realized
 - **Impact:** High
   - Without an accepted minimum scope, the team cannot tell whether the increment satisfies the Customer or which stories must be completed first.
 - **Likelihood:** High
@@ -30,6 +30,7 @@ The Customer has not yet accepted the exact MUP candidate, so the team may build
 - **Window:** SPRINT-03.
 - **Mitigation:** Present the candidate stories to the Customer together, record the verdict as a decision, and update the plan and affected stories before scheduling the work.
 - **Contingency:** Replan the remaining Week 3 work around the smallest scope the Customer explicitly accepts, moving excluded stories to SPRINT-04.
+- **Outcome:** the trigger happened: SPRINT-03 committed its backlog without a Customer verdict on `US-01` to `US-03`, and the scope stayed unconfirmed until the Customer accepted the three stories in writing on 2026-11-29, per [DEC-172](decisions.md#dec-172).
 
 ## RISK-02
 

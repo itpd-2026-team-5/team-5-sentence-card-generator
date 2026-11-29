@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.9.0](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/releases/tag/v0.9.0) - 2026-11-29
+
 ### Changed
 
 - After generating cards, name the deck that received them and offer buttons to open that deck or study only it, so a first-time learner finds the new cards.

@@ -1707,3 +1707,43 @@ Set TOS-01, TOS-02, and TOS-03 to Missed under their original measures and deadl
 - **Made by:** Customer
 - **Source:** [the Weeks 8 and 9 Customer review](../reports/week-08/meeting-report.md#decisions), with [transcript evidence](../reports/week-08/meeting-transcript.md).
 - **Why:** At 00:56:46-00:59:14, the Customer said that the project succeeds only if every goal is achieved, that the team "missed your own goal" and so did not deliver on its goals, while calling the product "a pretty solid MVP" they were satisfied with, and advised setting realistic goals. Earlier talk at 00:52:08-00:53:06 of a later pilot or dropping a goal was exploratory and is not a decision.
+
+## DEC-171
+
+Accept `QR-11 QRT-01` as passing at 4 of 5 counted participants completing the main task unaided, under the unchanged 80% bar.
+
+- **Status:** Active
+- **Date:** 2026-11-29
+- **Made by:** Customer
+- **Source:** [the Week 9 written follow-up](../reports/week-09/customer-follow-up.md#answers).
+- **Why:** At the review the Customer recorded 3 of 4 as a failure and said a further participant could reach 80% ([DEC-163](#dec-163)); the fifth session, `P-02`, ran after the review, the [results](usability-tests/ut-01/results.md#main-task) count 4 of 5, and the Customer answered "Yes" when asked to accept that result as a pass.
+
+## DEC-172
+
+Accept `US-01`, `US-02`, and `US-03` as the minimum usable product candidate.
+
+- **Status:** Active
+- **Date:** 2026-11-29
+- **Made by:** Customer
+- **Source:** [the Week 9 written follow-up](../reports/week-09/customer-follow-up.md#answers).
+- **Why:** The candidate had no explicit verdict since Week 2; at the review the Customer called the product "a pretty solid MVP" without settling it, and in writing answered "Yes" to accepting the three stories as the first usable version.
+
+## DEC-173
+
+Judge the handoff by re-running `UAT-01` to `UAT-03` on `REL-10` and checking the README, with the repository, test accounts, and dashboards as the access, the setup guide, deployment runbook, handoff summary, and README improvements as the documentation, the known limitations and the risks that became problems listed, and the `UT-01` fixes shown at the handoff rather than tried before it.
+
+- **Status:** Active
+- **Date:** 2026-11-29
+- **Made by:** Customer
+- **Source:** [the Week 9 written follow-up](../reports/week-09/customer-follow-up.md#answers).
+- **Why:** The handoff expectations were asked at the review and not answered; in writing the Customer said the listed access is enough, that the documentation "plus README improvements will be enough", to list the unfinished checks and missed goals and "if some risks became problems and are worth mentioning, list them as well", that it is "enough to show" the fixes at the handoff, and "I'll check these tests and the README. This will be enough for the handoff."
+
+## DEC-174
+
+Hand over the deployment on the university VM as it is with `REL-10` deployed, prepare no other host, and shut the VM down after the course without deleting it or exporting its data.
+
+- **Status:** Active
+- **Date:** 2026-11-29
+- **Made by:** Customer
+- **Source:** [the Week 9 written follow-up](../reports/week-09/customer-follow-up.md#answers).
+- **Why:** Asked about the deployment after the VM shutdown and the production data, the Customer answered "Hand it over as it will be with REL-10 deployed. No need to prepare for deployment on another server." and "Don't delete the VM, just shut it down."
