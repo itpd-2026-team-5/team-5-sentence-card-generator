@@ -1210,6 +1210,22 @@ a.empty:hover {
   pointer-events: none;
   transition: 0.3s;
 }
+.rating-hint {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+.link-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .focus-actions.show {
   opacity: 1;
   transform: none;

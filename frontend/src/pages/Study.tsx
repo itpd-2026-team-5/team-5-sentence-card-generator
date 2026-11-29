@@ -10,6 +10,7 @@ import {
   type Study as StudyData,
 } from "../api";
 import { Icon } from "../components/Icon";
+import { ratingHint } from "../ratingHint";
 import { Say } from "../components/Say";
 import { soundEnabled } from "../sound";
 
@@ -44,6 +45,7 @@ export function Study({
   const [study, setStudy] = useState<StudyData | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [tooHard, setTooHard] = useState(false);
+  const [showHint, setShowHint] = useState(ratingHint.shown);
   const [autoplay, setAutoplay] = useState(soundEnabled);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -396,6 +398,22 @@ export function Study({
                 </button>
               ))}
             </div>
+            {showHint && (
+              <p className="rating-hint" role="note">
+                {t(
+                  "Your rating sets how soon this card comes back: Again shows it again soon, Easy waits the longest.",
+                )}{" "}
+                <button
+                  className="link-btn"
+                  onClick={() => {
+                    ratingHint.dismiss();
+                    setShowHint(false);
+                  }}
+                >
+                  {t("Got it")}
+                </button>
+              </p>
+            )}
           </footer>
         </>
       )}
