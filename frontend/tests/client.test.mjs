@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const output = mkdtempSync(join(root, 'node_modules/.client-tests-'))
 buildSync({
   stdin: {
-    contents: "export * from './api'; export * from './llm'; export * from './deckOrder'",
+    contents: "export * from './api'; export * from './llm'; export * from './deckOrder'; export * from './afterGeneration'",
     resolveDir: join(root, 'src'),
     loader: 'ts',
   },
@@ -29,7 +29,18 @@ const storage = {
 }
 globalThis.localStorage = storage
 globalThis.document = { documentElement: { lang: 'en' } }
-const { api, session, local, ownKey, parseJson, callLLM, listModels, languageName, moveDecksTogether } =
+const {
+  api,
+  session,
+  local,
+  ownKey,
+  parseJson,
+  callLLM,
+  listModels,
+  languageName,
+  moveDecksTogether,
+  generationResult,
+} =
   await import(pathToFileURL(join(output, 'client.mjs')).href)
 
 let calls
@@ -235,4 +246,12 @@ test('model lookup normalizes the base URL and returns available model IDs', asy
   responses.push(json({ data: [{ id: 'one' }, { id: 'two' }] }))
   assert.deepEqual(await listModels('openai', ' https://provider.invalid/v1/// ', 'test-key'), ['one', 'two'])
   assert.equal(calls[0].url, 'https://provider.invalid/v1/models')
+})
+
+test('the generation result names the deck and links to it and to studying only it', () => {
+  const result = generationResult({ id: 7, name: 'German verbs' }, 2)
+  assert.equal(result.deckName, 'German verbs')
+  assert.equal(result.count, 2)
+  assert.equal(result.deckHref, '#/deck/7')
+  assert.equal(result.studyHref, '#/study?decks=7')
 })

@@ -1866,5 +1866,13 @@
   "Daily limits apply to this deck's study queue. Changing them keeps existing card progress.": {
     "de": "Die Tagesgrenzen gelten für die Lernliste dieses Stapels. Änderungen bewahren den bisherigen Lernfortschritt.",
     "ru": "Дневные лимиты относятся к очереди изучения этой колоды. Их изменение сохраняет текущий прогресс карточек."
+  },
+  "Open the deck": {
+    "de": "Stapel öffnen",
+    "ru": "Открыть колоду"
+  },
+  "Study this deck now": {
+    "de": "Diesen Stapel jetzt lernen",
+    "ru": "Изучать эту колоду сейчас"
   }
 }
