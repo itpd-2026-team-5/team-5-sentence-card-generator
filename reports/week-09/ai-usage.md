@@ -2,7 +2,7 @@
 
 ## Tools
 
-- Claude Code, a coding agent, run by `KaramKhaddour` in the repository with the course skill installed.
+- Claude Code, a coding agent, run by `KaramKhaddour` and by `saleemasekrea000` in the repository with the course skill installed.
 - Google Docs, for the Customer's written answers as comments on the follow-up questions; no AI feature of it was used.
 
 ## How we used them
@@ -12,6 +12,7 @@
 - **The `UT-01` fixes:** the agent wrote the three fixes, each on its own branch with its own client test, German and Russian strings, and changelog line ([#322](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/322), [#324](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/324), [#325](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/325)). It worked from the public, sanitized [findings](../../docs/usability-tests/ut-01/results.md#findings) only; it was not given the recordings or the private session notes this week. `Horokk1` reviewed each pull request before it merged.
 - **The handoff questions:** the agent drafted the follow-up questions so that each one stands on its own, converted them to a document for Google Docs, and read the Customer's answered copy to draft the record of the answers, `reports/week-09/customer-follow-up.md`, and `DEC-171` to `DEC-174`. The record names the Customer by role only.
 - **Records and reports:** the agent drafted the testing-plan moves, `RISK-01`'s outcome, `REL-09`, this week's report and retrospective in `reports/week-09/`, and the pull request texts. A member read each before it was committed.
+- **`saleemasekrea000`'s work:** as in earlier weeks, Claude Code read the assignment and listed which parts were done and which were left, and drafted the record of the `UT-01` instrumentation verification and dry run ([#305](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/305)) and the link-check fix that maps GitHub file links to raw files ([#307](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/pull/307)). He used the list to plan the order of work, checked each part against the repository and issues before acting on it, and checked that the link check passed before merging. The agent was given only the course assignment, the public repository, and the public issues, and no usability material, recording, consent, or private note.
 - **Private submission:** the agent assembled the Moodle PDF from the access details and recording links a member gave it; those details went into the PDF only and were not committed.
 
 ## What worked
