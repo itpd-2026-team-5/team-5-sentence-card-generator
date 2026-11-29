@@ -2246,6 +2246,34 @@ kbd {
   color: var(--good);
   cursor: default;
 }
+.label-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0 0.55rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.label-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.label-btn.is-on {
+  color: var(--cyan);
+}
+.label-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.card-row.writing .row-text {
+  animation: writing-pulse 1.2s ease-in-out infinite;
+}
+@keyframes writing-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
 .card-row.marked {
   box-shadow: inset 3px 0 0 var(--cyan);
 }
@@ -2772,8 +2800,9 @@ kbd {
     display: none;
   }
   .card-row .row-actions {
-    grid-column: 2;
-    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    flex-wrap: wrap;
   }
   .text-row {
     grid-template-columns: auto minmax(0, 1fr);
