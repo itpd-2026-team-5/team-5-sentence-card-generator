@@ -1874,5 +1874,13 @@
   "Study this deck now": {
     "de": "Diesen Stapel jetzt lernen",
     "ru": "Изучать эту колоду сейчас"
+  },
+  "Your rating sets how soon this card comes back: Again shows it again soon, Easy waits the longest.": {
+    "de": "Deine Bewertung legt fest, wann diese Karte wiederkommt: Noch einmal zeigt sie bald wieder, Einfach wartet am längsten.",
+    "ru": "Оценка определяет, когда карточка вернётся: «Ещё раз» покажет её скоро, «Легко» отложит дольше всего."
+  },
+  "Got it": {
+    "de": "Verstanden",
+    "ru": "Понятно"
   }
 }
