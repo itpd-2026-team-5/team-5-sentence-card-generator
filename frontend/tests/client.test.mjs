@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const output = mkdtempSync(join(root, 'node_modules/.client-tests-'))
 buildSync({
   stdin: {
-    contents: "export * from './api'; export * from './llm'; export * from './deckOrder'; export * from './afterGeneration'; export * from './ratingHint'",
+    contents: "export * from './api'; export * from './llm'; export * from './deckOrder'; export * from './afterGeneration'; export * from './ratingHint'; export * from './rewriteControls'",
     resolveDir: join(root, 'src'),
     loader: 'ts',
   },
@@ -41,6 +41,7 @@ const {
   moveDecksTogether,
   generationResult,
   ratingHint,
+  rewriteControls,
 } =
   await import(pathToFileURL(join(output, 'client.mjs')).href)
 
@@ -262,4 +263,16 @@ test('the rating hint shows on first study and stays away once dismissed', () =>
   ratingHint.dismiss()
   assert.equal(ratingHint.shown(), false)
   assert.equal(ratingHint.shown(), false)
+})
+
+test('the rewrite controls carry words and show progress while a sentence is rewritten', () => {
+  assert.deepEqual(rewriteControls(false, false), {
+    later: 'Rewrite later',
+    now: 'Rewrite now',
+    writing: false,
+  })
+  assert.equal(rewriteControls(true, false).later, 'Marked to rewrite')
+  const writing = rewriteControls(false, true)
+  assert.equal(writing.now, 'Writing…')
+  assert.equal(writing.writing, true)
 })

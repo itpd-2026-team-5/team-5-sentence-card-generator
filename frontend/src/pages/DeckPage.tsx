@@ -13,6 +13,7 @@ import {
 import { CardEditor } from "../components/CardEditor";
 import { Drawer } from "../components/Drawer";
 import { Icon } from "../components/Icon";
+import { rewriteControls } from "../rewriteControls";
 import { useDragReorder } from "../hooks";
 import { DeckForm } from "./Decks";
 
@@ -229,89 +230,98 @@ export function DeckPage({
         </div>
       ) : (
         <ul className="card-rows">
-          {shown.map((card) => (
-            <li
-              key={card.id}
-              {...(filter === "study" ? drag.props(card.id) : {})}
-              className={`card-row ${card.status} ${card.needs_regeneration ? "marked" : ""} ${drag.dragging === card.id ? "dragging" : ""} ${drag.over === card.id && drag.dragging !== card.id ? "drop" : ""}`}
-              onClick={() => setOpenId(card.id)}
-            >
-              <div className="row-word">
-                <strong>{card.word}</strong>
-                <span className="muted small">{card.word_translation}</span>
-              </div>
-              <div className="row-text">
-                <p className="serif">{card.sentence}</p>
-                <p className="muted small">{card.translation}</p>
-              </div>
-              <div className="row-tags">
-                {card.needs_check && (
-                  <span className="tag teacher" title={card.note}>
-                    {t("teacher")}
-                  </span>
-                )}
-                {card.status === "flagged" && (
-                  <span className="tag warn" title={card.problems.join("; ")}>
-                    {t("check")}
-                  </span>
-                )}
-                {card.edited && <span className="tag">{t("edited")}</span>}
-              </div>
-              <div className="row-actions">
-                <button
-                  className="ghost icon-btn"
-                  aria-label={t("Listen")}
-                  title={t("Listen")}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    speak(card.sentence, language);
-                  }}
-                >
-                  <Icon name="sound" size={18} />
-                </button>
-                <button
-                  className={`ghost icon-btn ${card.needs_regeneration ? "is-on" : ""}`}
-                  aria-pressed={card.needs_regeneration}
-                  title={
-                    card.needs_regeneration
-                      ? t("Marked for the next rewrite")
-                      : t("Mark to rewrite with the others")
-                  }
-                  aria-label={t("Mark to rewrite")}
-                  onClick={quick(card, {
-                    needs_regeneration: !card.needs_regeneration,
-                  })}
-                >
-                  <Icon name="refresh" size={18} />
-                </button>
-                <button
-                  className="ghost icon-btn"
-                  title={t("Rewrite now")}
-                  aria-label={t("Rewrite now")}
-                  disabled={busy === `card-${card.id}`}
-                  onClick={rewriteNow(card)}
-                >
-                  <Icon name="sparkle" size={18} />
-                </button>
-                <button
-                  className={`ghost icon-btn ${card.status === "archived" ? "is-on" : ""}`}
-                  title={
-                    card.status === "archived"
-                      ? t("Bring back into study")
-                      : t("Archive: keep it, but stop studying it")
-                  }
-                  aria-label={
-                    card.status === "archived" ? t("Unarchive") : t("Archive")
-                  }
-                  onClick={quick(card, {
-                    status: card.status === "archived" ? "active" : "archived",
-                  })}
-                >
-                  <Icon name="archive" size={18} />
-                </button>
-              </div>
-            </li>
-          ))}
+          {shown.map((card) => {
+            const rewrite = rewriteControls(
+              card.needs_regeneration,
+              busy === `card-${card.id}`,
+            );
+            return (
+              <li
+                key={card.id}
+                {...(filter === "study" ? drag.props(card.id) : {})}
+                className={`card-row ${card.status} ${card.needs_regeneration ? "marked" : ""} ${rewrite.writing ? "writing" : ""} ${drag.dragging === card.id ? "dragging" : ""} ${drag.over === card.id && drag.dragging !== card.id ? "drop" : ""}`}
+                onClick={() => setOpenId(card.id)}
+              >
+                <div className="row-word">
+                  <strong>{card.word}</strong>
+                  <span className="muted small">{card.word_translation}</span>
+                </div>
+                <div className="row-text" aria-busy={rewrite.writing}>
+                  <p className="serif">{card.sentence}</p>
+                  <p className="muted small">
+                    {rewrite.writing
+                      ? t("Writing a new sentence…")
+                      : card.translation}
+                  </p>
+                </div>
+                <div className="row-tags">
+                  {card.needs_check && (
+                    <span className="tag teacher" title={card.note}>
+                      {t("teacher")}
+                    </span>
+                  )}
+                  {card.status === "flagged" && (
+                    <span className="tag warn" title={card.problems.join("; ")}>
+                      {t("check")}
+                    </span>
+                  )}
+                  {card.edited && <span className="tag">{t("edited")}</span>}
+                </div>
+                <div className="row-actions">
+                  <button
+                    className="ghost icon-btn"
+                    aria-label={t("Listen")}
+                    title={t("Listen")}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      speak(card.sentence, language);
+                    }}
+                  >
+                    <Icon name="sound" size={18} />
+                  </button>
+                  <button
+                    className={`ghost label-btn ${card.needs_regeneration ? "is-on" : ""}`}
+                    aria-pressed={card.needs_regeneration}
+                    title={
+                      card.needs_regeneration
+                        ? t("Marked for the next rewrite")
+                        : t("Mark to rewrite with the others")
+                    }
+                    onClick={quick(card, {
+                      needs_regeneration: !card.needs_regeneration,
+                    })}
+                  >
+                    <Icon name="refresh" size={16} /> {t(rewrite.later)}
+                  </button>
+                  <button
+                    className="ghost label-btn"
+                    title={t("Rewrite now")}
+                    disabled={rewrite.writing}
+                    onClick={rewriteNow(card)}
+                  >
+                    <Icon name="sparkle" size={16} /> {t(rewrite.now)}
+                  </button>
+                  <button
+                    className={`ghost icon-btn ${card.status === "archived" ? "is-on" : ""}`}
+                    title={
+                      card.status === "archived"
+                        ? t("Bring back into study")
+                        : t("Archive: keep it, but stop studying it")
+                    }
+                    aria-label={
+                      card.status === "archived" ? t("Unarchive") : t("Archive")
+                    }
+                    onClick={quick(card, {
+                      status:
+                        card.status === "archived" ? "active" : "archived",
+                    })}
+                  >
+                    <Icon name="archive" size={18} />
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
 

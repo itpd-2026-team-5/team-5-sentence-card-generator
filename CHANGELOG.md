@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - After generating cards, name the deck that received them and offer buttons to open that deck or study only it, so a first-time learner finds the new cards.
 - Explain under the study ratings, the first time a learner studies, that the rating sets how soon the card comes back; the hint stays away once dismissed.
+- Label a deck row's rewrite controls in words, Rewrite later and Rewrite now, and show that a new sentence is being written until it arrives.
 
 ## [0.8.0](https://github.com/itpd-2026-team-5/team-5-sentence-card-generator/releases/tag/v0.8.0) - 2026-11-28
 

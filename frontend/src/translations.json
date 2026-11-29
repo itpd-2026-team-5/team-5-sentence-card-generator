@@ -1882,5 +1882,13 @@
   "Got it": {
     "de": "Verstanden",
     "ru": "Понятно"
+  },
+  "Marked to rewrite": {
+    "de": "Zum Neuschreiben markiert",
+    "ru": "Отмечено для перегенерации"
+  },
+  "Writing a new sentence…": {
+    "de": "Neuer Satz wird geschrieben…",
+    "ru": "Пишем новое предложение…"
   }
 }
