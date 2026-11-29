@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const output = mkdtempSync(join(root, 'node_modules/.client-tests-'))
 buildSync({
   stdin: {
-    contents: "export * from './api'; export * from './llm'; export * from './deckOrder'; export * from './afterGeneration'",
+    contents: "export * from './api'; export * from './llm'; export * from './deckOrder'; export * from './afterGeneration'; export * from './ratingHint'",
     resolveDir: join(root, 'src'),
     loader: 'ts',
   },
@@ -40,6 +40,7 @@ const {
   languageName,
   moveDecksTogether,
   generationResult,
+  ratingHint,
 } =
   await import(pathToFileURL(join(output, 'client.mjs')).href)
 
@@ -254,4 +255,11 @@ test('the generation result names the deck and links to it and to studying only 
   assert.equal(result.count, 2)
   assert.equal(result.deckHref, '#/deck/7')
   assert.equal(result.studyHref, '#/study?decks=7')
+})
+
+test('the rating hint shows on first study and stays away once dismissed', () => {
+  assert.equal(ratingHint.shown(), true)
+  ratingHint.dismiss()
+  assert.equal(ratingHint.shown(), false)
+  assert.equal(ratingHint.shown(), false)
 })
