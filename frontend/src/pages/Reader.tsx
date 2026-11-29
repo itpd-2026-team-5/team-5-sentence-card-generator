@@ -18,6 +18,7 @@ import { Drawer } from "../components/Drawer";
 import { Icon } from "../components/Icon";
 import { TextForm } from "../components/TextForm";
 import { DeckForm } from "./Decks";
+import { generationResult } from "../afterGeneration";
 
 export function Reader({ textId }: { textId: number }) {
   const [text, setText] = useState<TextDetail | null>(null);
@@ -189,6 +190,7 @@ export function Reader({ textId }: { textId: number }) {
         !onlyMarked || sentence.words.some((w) => markOf(w, sentence.text)),
     );
   const deck = decks.find((d) => d.id === deckId);
+  const result = made && generationResult(made.deck, made.cards.length);
 
   return (
     <div className="reader-layout">
@@ -521,13 +523,23 @@ export function Reader({ textId }: { textId: number }) {
                     v1: pending === 1 ? "" : "s",
                   })}
           </button>
-          {made && (
+          {made && result && (
             <div className="made">
-              <a className="toast" href={`#/deck/${made.deck.id}`}>
-                <Icon name="check" size={16} /> {made.cards.length}{" "}
-                {made.cards.length === 1 ? t("card") : t("cards")}{" "}
-                {t("added to")} {made.deck.name} →
-              </a>
+              <p className="toast" role="status">
+                <Icon name="check" size={16} /> {result.count}{" "}
+                {result.count === 1 ? t("card") : t("cards")} {t("added to")}{" "}
+                <strong>{result.deckName}</strong>
+              </p>
+              <div className="made-actions">
+                <a className="btn small" href={result.deckHref}>
+                  {t("Open the deck")}
+                </a>
+                {result.count > 0 && (
+                  <a className="btn small primary" href={result.studyHref}>
+                    {t("Study this deck now")}
+                  </a>
+                )}
+              </div>
               {made.warning && <p className="warn-note">{made.warning}</p>}
               {made.cards.length > 0 && (
                 <>
