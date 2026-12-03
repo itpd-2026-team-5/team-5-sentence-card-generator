@@ -2,7 +2,7 @@
 # file, each run as its own compose project with its own env file; see docs/deployment.md.
 services:
   db:
-    image: postgres:17
+    image: postgres:19
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?}
